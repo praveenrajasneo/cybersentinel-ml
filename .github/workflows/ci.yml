@@ -1,0 +1,23 @@
+name: Java CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile and run regression tests
+        run: sh run.sh test
+      - name: Evaluate held-out test data
+        run: sh run.sh evaluate
+      - name: Verify Maven packaging
+        run: mvn --batch-mode package
+      - name: Reproduce committed synthetic data
+        run: |
+          java tools/GenerateData.java
+          git diff --exit-code -- data/traffic.csv
