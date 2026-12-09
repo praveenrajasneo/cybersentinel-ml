@@ -1,0 +1,1 @@
+{"dataset":"synthetic educational traffic","seed":42,"trainRows":1439,"validationRows":480,"testRows":481,"threshold":0.38,"majorityBaselineAccuracy":0.669439,"test":{"tp":114,"tn":272,"fp":50,"fn":45,"accuracy":0.802495,"precision":0.695122,"recall":0.716981,"f1":0.705882,"falsePositiveRate":0.155280,"logLoss":0.416717}}
