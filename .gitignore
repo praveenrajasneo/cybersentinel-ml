@@ -1,0 +1,7 @@
+build/
+target/
+*.class
+*.log
+.idea/
+.vscode/
+.DS_Store
